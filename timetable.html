@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Timetable Management</h2>
+    <p>Manage class schedules.</p>
+
+    <div class="card p-3">
+        <h4>Add Timetable</h4>
+
+        <form method="POST">
+            <input type="text" name="subject"
+                   class="form-control mb-3"
+                   placeholder="Subject Name" required>
+
+            <input type="text" name="faculty"
+                   class="form-control mb-3"
+                   placeholder="Faculty Name" required>
+
+            <input type="text" name="section"
+                   class="form-control mb-3"
+                   placeholder="Class / Section" required>
+
+            <select name="day" class="form-control mb-3" required>
+                <option value="">Select Day</option>
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+            </select>
+
+            <input type="time" name="start_time"
+                   class="form-control mb-3" required>
+
+            <input type="time" name="end_time"
+                   class="form-control mb-3" required>
+
+            <button type="submit" class="btn btn-primary">
+                Add Timetable
+            </button>
+        </form>
+    </div>
+</div>
+<hr>
+<h3 class="mt-4">Saved Timetable</h3>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Subject</th>
+            <th>Faculty</th>
+            <th>Class</th>
+            <th>Day</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+        </tr>
+    </thead>
+    <tbody>
+       {% for item in timetable_list %}
+<tr>
+    <td>{{ item.subject }}</td>
+    <td>{{ item.faculty }}</td>
+    <td>{{ item.section }}</td>
+    <td>{{ item.day }}</td>
+    <td>{{ item.start_time }}</td>
+    <td>{{ item.end_time }}</td>
+    <td>
+        <a href="{{ url_for('edit_timetable', timetable_id=item.id) }}">Edit</a>
+
+        <form method="POST"
+              action="{{ url_for('delete_timetable', timetable_id=item.id) }}"
+              style="display:inline;">
+            <button type="submit"
+                onclick="return confirm('Delete this timetable entry?')">
+                Delete
+            </button>
+        </form>
+    </td>
+</tr>
+{% else %}
+<tr>
+    <td colspan="7">No timetable records found.</td>
+</tr>
+{% endfor %}
+    </tbody>
+</table>
+{% endblock %}
