@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Attendance Management</h1>
+<form method="get">
+    <label>Select Attendance Date:</label>
+    <input type="date" name="attendance_date"
+           value="{{ selected_date }}">
+    <button type="submit">View Attendance</button>
+</form>
+<a href="{{ url_for('download_attendance', attendance_date=selected_date) }}"
+   class="btn btn-primary">
+    Download Attendance Report
+</a>
+<div class="stats-grid">
+    <div class="card">
+        <h3>Total Students</h3>
+        <h2>{{ total_students }}</h2>
+    </div>
+    <div class="card">
+        <h3>Present</h3>
+        <h2>{{ present_count }}</h2>
+    </div>
+    <div class="card">
+        <h3>Absent</h3>
+        <h2>{{ absent_count }}</h2>
+    </div>
+    <div class="card">
+        <h3>Attendance Percentage</h3>
+        <h2>{{ attendance_percentage }}%</h2>
+    </div>
+</div>
+<div class="card" style="margin: 20px 0; padding: 20px;">
+    <h3>Today's Attendance Progress</h3>
+
+    <div style="background: #e5e7eb; border-radius: 20px; height: 18px; overflow: hidden;">
+        <div style="background: #16a34a; width: {{ attendance_percentage }}%; height: 18px; border-radius: 20px;">
+        </div>
+    </div>
+
+    <p>{{ attendance_percentage }}% Students Present</p>
+</div>
+
+<form method="get">
+    <input type="hidden" name="attendance_date" value="{{ selected_date }}">
+    <input type="text" name="search" placeholder="Search student name or roll number">
+    <button type="submit">Search</button>
+    <a href="{{ url_for('attendance', attendance_date=selected_date) }}">Clear Search</a>
+</form>
+
+<form method="post">
+  <input type="hidden" name="attendance_date" value="{{ selected_date }}">
+  <section class="panel table-wrap"><table>
+    <tr><th>Roll number</th><th>Name</th><th>Attendance status</th></tr>
+    {% for s in students %}
+    <tr>
+      <td>{{ s.roll_no }}</td><td>{{ s.name }}</td>
+      <td>
+    <select name="status_{{ s.id }}"
+    class="{% if s.status == 'Present' %}attendance-present{% elif s.status == 'Absent' %}attendance-absent{% endif %}">
+        <option value="">Choose status</option>
+        <option value="Present" {% if s.status == 'Present' %}selected{% endif %}>Present</option>
+        <option value="Absent" {% if s.status == 'Absent' %}selected{% endif %}>Absent</option>
+    </select>
+</td>
+    </tr>
+    {% else %}<tr><td colspan="3">Add students first.</td></tr>{% endfor %}
+  </table></section>
+  <button type="submit">Save attendance</button>
+</form>
+<div class="card" style="margin-top: 20px; padding: 20px;">
+    <h3>Attendance Overview</h3>
+
+    <canvas id="attendanceChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('attendanceChart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Present', 'Absent'],
+        datasets: [{
+            data: [{{ present_count }}, {{ absent_count }}],
+            backgroundColor: ['#16a34a', '#dc2626']
+    }]
+  },
+      options: {
+        responsive: true
+      }
+  });
+</script>
+{% endblock %}
