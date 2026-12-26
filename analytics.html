@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Campus Analytics Dashboard</h2>
+    <p>📊 Real-time overview of campus performance and library activities.</p>
+    <p>Overview of campus information.</p>
+
+    <div class="row mt-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 text-center">
+                <h5>Total Students</h5>
+                <h2>{{ total_students }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 text-center">
+                <h5>Total Faculty</h5>
+                <h2>{{ total_faculty }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 text-center">
+                <h5>Attendance Records</h5>
+                <h2>{{ total_attendance }}</h2>
+            </div>
+            <div class="row mt-4">
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-3 text-center">
+            <h5>Attendance Percentage</h5>
+            <h2>{{ attendance_percentage }}%</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-3 text-center">
+            <h5>Total Books</h5>
+            <h2>{{ total_books }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-3 text-center">
+            <h5>Available Books</h5>
+            <h2>{{ available_books }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-3 text-center">
+            <h5>Currently Issued Books</h5>
+            <h2>{{ currently_issued }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-3 text-center">
+            <h5>Overdue Books</h5>
+            <h2>{{ overdue_books }}</h2>
+        </div>
+    <div class="card p-3 mt-4">
+    <h4>Attendance Analysis</h4>
+    <canvas id="attendanceChart"></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+    const ctx = document.getElementById('attendanceChart');
+
+    new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Present', 'Absent'],
+        datasets: [{
+            data: [{{ present_count }}, {{ absent_count }}],
+            backgroundColor: ['#28a745', '#dc3545']
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+</script>
+<div class="card p-3 mt-4">
+    <h4>Library Statistics</h4>
+    <canvas id="libraryChart"></canvas>
+</div>
+
+<script>
+const libraryCtx = document.getElementById('libraryChart');
+
+new Chart(libraryCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Total Books', 'Available Books', 'Issued Books'],
+        datasets: [{
+            label: 'Book Statistics',
+            data: [
+                {{ total_books }},
+                {{ available_books }},
+                {{ currently_issued }}
+            ],
+            backgroundColor: ['#3498db', '#2ecc71', '#e67e22']
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+</div>   
+    </div>
+
+</div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
