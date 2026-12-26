@@ -1,0 +1,102 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #1f2937; background: #f3f6fb; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 220px; padding: 28px 18px; color: white; background: #172554; }
+.sidebar h2 { margin: 0 0 6px; }
+.muted { color: #94a3b8; }
+.sidebar nav { display: grid; gap: 10px; margin-top: 34px; }
+.sidebar nav a { color: white; text-decoration: none; padding: 12px; border-radius: 8px; }
+.sidebar nav a:hover { background: #334155; }
+.main { margin-left: 220px; padding: 24px 32px 50px; max-width: 1250px; }
+header { display: flex; justify-content: space-between; padding: 10px 0 24px; color: #475569; }
+h1 { margin-bottom: 4px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 24px 0; }
+.card, .panel { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+.card p { color: #64748b; margin: 0 0 12px; }
+.card strong { font-size: 30px; color: #1d4ed8; }
+.panel h2 { margin-top: 0; }
+.notice { border-top: 1px solid #e2e8f0; padding: 12px 0; }
+.notice p { margin: 6px 0; }
+.notice small { color: #64748b; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+label { display: grid; gap: 6px; font-size: 14px; color: #475569; }
+input, textarea, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 7px; font: inherit; background: white; }
+button { border: 0; border-radius: 7px; background: #1d4ed8; color: white; padding: 11px 16px; cursor: pointer; font-weight: 600; }
+button:hover { background: #1e40af; }
+.form-grid button { align-self: end; }
+.stack-form { display: grid; gap: 14px; max-width: 650px; }
+.date-form { margin: 20px 0; display: flex; align-items: end; gap: 12px; }
+.date-form label { min-width: 220px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+th { color: #475569; background: #f8fafc; }
+.flash { padding: 12px; border-radius: 8px; margin-bottom: 15px; }
+.flash.success { background: #dcfce7; color: #166534; }
+.flash.error { background: #fee2e2; color: #991b1b; }
+@media (max-width: 760px) {
+  .sidebar { position: static; width: auto; }
+  .sidebar nav { display: flex; flex-wrap: wrap; margin-top: 15px; }
+  .main { margin-left: 0; padding: 18px; }
+  .cards, .form-grid { grid-template-columns: 1fr; }
+}
+/* Attendance Dashboard Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.stats-grid .card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-left: 5px solid #2563eb;
+}
+
+.stats-grid .card h3 {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.stats-grid .card h2 {
+    font-size: 28px;
+    color: #173d70;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.attendance-present {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #16a34a;
+    font-weight: bold;
+}
+
+.attendance-absent {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #dc2626;
+    font-weight: bold;
+}
+.college-logo {
+    display: block;
+    width: 180px;
+    height: 80px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 0;
+}
